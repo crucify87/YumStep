@@ -44,6 +44,7 @@ export function mergeGuest(account, guest) {
     for (const value of values) if (!known.has(JSON.stringify(value))) {next.reviews[id].push(value);known.add(JSON.stringify(value));}
   }
   if(next.profile==='나의 키친')next.profile=guest.profile;
+  if(guest.fridge){next.fridge={items:[...new Set([...(next.fridge?.items||[]),...(guest.fridge.items||[])])].slice(0,40),basics:next.fridge?.basics??guest.fridge.basics??true};}
   if(!next.brandImage&&guest.brandImage)next.brandImage=guest.brandImage;
   return next;
 }

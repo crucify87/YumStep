@@ -74,3 +74,22 @@ test('a pending write from another login does not block the current account',asy
  release();await new Promise(resolve=>setImmediate(resolve));
  assert.equal(h.value.profile,'Bob');assert.equal(h.run('account.uid'),'bob');
 });
+
+test('cancelled or blocked Google popup unlocks the app and preserves guest records',async()=>{
+ for(const code of ['auth/popup-closed-by-user','auth/popup-blocked','auth/web-storage-unsupported','auth/unauthorized-domain']){
+  const h=harness();const guest={...emptyState(),recipes:[{id:'guest-r',title:'내 기록'}]};h.save(guest);
+  h.run('sdk.signInWithPopup=()=>Promise.reject(Object.assign(Error("test"),{code:'+JSON.stringify(code)+'}))');
+  await h.run('login()');
+  assert.equal(h.run('busy'),false);assert.equal(h.nodes.get('app').inert,false);
+  assert.ok(h.run('status').length>10);assert.equal(h.value.recipes[0].title,'내 기록');
+  assert.equal(JSON.parse(h.storage.get('yumstep-v1')).recipes[0].id,'guest-r');
+ }
+});
+
+test('Google popup opens in the button call and duplicate login is suppressed',async()=>{
+ const h=harness();h.run('var popupCalls=0,finishPopup; sdk.signInWithPopup=()=>{popupCalls++;return new Promise((resolve,reject)=>{finishPopup=reject})}');
+ const pending=h.run('login()');assert.equal(h.run('popupCalls'),1);assert.equal(h.run('busy'),true);
+ await h.run('login()');assert.equal(h.run('popupCalls'),1);
+ h.run('finishPopup(Object.assign(Error("cancelled"),{code:"auth/popup-closed-by-user"}))');await pending;
+ assert.equal(h.run('busy'),false);
+});

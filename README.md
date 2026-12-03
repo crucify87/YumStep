@@ -4,9 +4,9 @@
 
 ## 앱 접속
 
-https://yumstep-kitchen-remix.satiny-charm-2844.chatgpt.site
+https://yumstep.crucify87.workers.dev
 
-현재 배포는 Sites의 본인 전용 접근 설정을 사용합니다. 이 GitHub 저장소를 등록하는 것만으로 사이트의 공개 범위가 변경되거나 GitHub Pages가 활성화되지는 않습니다.
+현재 앱은 Cloudflare Workers에 배포되어 있습니다. Git 커밋과 운영 배포는 별도로 진행합니다.
 
 ## 실행
 

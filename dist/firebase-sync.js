@@ -1,5 +1,5 @@
 import {firebaseConfig} from './firebase-config.js';
-import {emptyState,recordsFor,stateFor,mergeGuest,validateRecords,batchEntries} from './sync-model.mjs';
+import {emptyState,recordsFor,stateFor,mergeGuest,validateRecords,batchEntries} from './sync-model.mjs?v=fridge-20261203';
 
 const bar=document.getElementById('cloud-bar');
 let account=null,ready=false,busy=false,epoch=0,baseline=new Map(),pending=new Map(),flight=null,flightEpoch=-1;
@@ -19,7 +19,11 @@ function message(error){
   if(error.code==='permission-denied')return '저장 권한이 없습니다. Firebase의 Firestore 보안 규칙을 확인해 주세요.';
   if(error.code==='auth/unauthorized-domain')return '로그인 허용 도메인에 '+location.hostname+'을 추가해 주세요.';
   if(error.code==='auth/operation-not-allowed')return 'Firebase Authentication에서 Google 로그인을 켜 주세요.';
-  if(error.code==='auth/popup-blocked')return '로그인 팝업이 차단됐습니다. 브라우저에서 팝업을 허용해 주세요.';
+  if(error.code==='auth/popup-blocked')return '로그인 창이 차단됐어요. Safari에서 이 사이트를 열고 Google로 로그인을 다시 눌러 주세요.';
+  if(error.code==='auth/popup-closed-by-user')return '로그인이 완료되기 전에 창이 닫혔어요. Google로 로그인을 다시 눌러 주세요.';
+  if(error.code==='auth/cancelled-popup-request')return '다른 로그인 요청이 진행 중이에요. 로그인 창을 확인하거나 다시 시도해 주세요.';
+  if(error.code==='auth/network-request-failed')return '로그인 서버에 연결하지 못했어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+  if(['auth/web-storage-unsupported','auth/operation-not-supported-in-this-environment'].includes(error.code))return '이 브라우저에서는 로그인을 완료할 수 없어요. 일반 Safari 탭에서 앱 주소를 열어 다시 시도해 주세요.';
   return error.message?.startsWith('사진이')?error.message:'연결하지 못했습니다. 브라우저 기록은 유지됩니다. 인터넷 연결을 확인하고 동기화를 눌러 주세요.';
 }
 function updateState(value){window.yumstepData.replace(value);}
@@ -77,9 +81,11 @@ async function loadAccount(user){
   finally{if(ticket===epoch)lock(false);}
 }
 async function login(){
-  lock(true);
+  if(busy)return;
+  status='Google 로그인 창에서 계정을 선택해 주세요.';lock(true);
+  // Keep this call in the button's user gesture; awaiting other work here can block Safari popups.
   try{await sdk.signInWithPopup(auth,new sdk.GoogleAuthProvider());}
-  catch(error){if(!['auth/popup-closed-by-user','auth/cancelled-popup-request'].includes(error.code))status=message(error);lock(false);}
+  catch(error){status=message(error);lock(false);}
 }
 async function logout(){
   lock(true);
@@ -111,5 +117,8 @@ try{
     import('https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js')
   ]);
   sdk={...authSdk,...firestoreSdk};const app=appSdk.initializeApp(firebaseConfig);auth=sdk.getAuth(app);db=sdk.getFirestore(app);
-  auth.languageCode='ko';sdk.onAuthStateChanged(auth,user=>void loadAccount(user));
+  auth.languageCode='ko';
+  // Finish restoring the browser session before enabling login; avoids cold-start popup delays on iOS.
+  await auth.authStateReady();
+  sdk.onAuthStateChanged(auth,user=>void loadAccount(user));
 }catch(error){status='Firebase를 불러오지 못했습니다. 현재 기록은 브라우저에 저장됩니다. 새로고침해 주세요.';lock(false);}

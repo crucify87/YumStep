@@ -87,7 +87,7 @@
     "allergen": "돼지고기, 대두, 밀(간장); 김치에 새우·생선 젓갈이 포함될 수 있음",
     "tips": "신김치가 너무 시면 설탕 0.5작은술을 선택적으로 더하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/kimchi-jjigae.svg"
+    "photo": "photos/kimchi-jjigae.webp"
   },
   {
     "id": "kr-doenjang-jjigae",
@@ -162,7 +162,7 @@
     "allergen": "대두, 밀(된장), 생선(멸치 육수)",
     "tips": "된장마다 염도가 달라 처음에는 1큰술만 풀고 추가해도 좋아요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/doenjang-jjigae.svg"
+    "photo": "photos/doenjang-jjigae.webp"
   },
   {
     "id": "kr-doenjang-guk",
@@ -220,7 +220,7 @@
     "allergen": "대두, 밀(된장), 생선(멸치 육수)",
     "tips": "오래 끓이면 시금치가 물러지니 줄기가 부드러워지면 마무리하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/doenjang-guk.svg"
+    "photo": "photos/doenjang-guk.webp"
   },
   {
     "id": "kr-miyeok-guk",
@@ -285,7 +285,7 @@
     "allergen": "소고기, 대두·밀(국간장)",
     "tips": "미역은 불리면 크게 늘어나므로 마른 상태의 무게를 재세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/miyeok-guk.svg"
+    "photo": "photos/miyeok-guk-landscape.webp"
   },
   {
     "id": "kr-kongnamul-guk",
@@ -348,7 +348,7 @@
     "allergen": "대두, 밀(국간장)",
     "tips": "처음부터 끝까지 뚜껑을 열고 끓이면 중간에 열고 닫을 필요가 없어요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/kongnamul-guk.svg"
+    "photo": "photos/kongnamul-guk.webp"
   },
   {
     "id": "kr-gyeran-mari",
@@ -408,7 +408,7 @@
     "allergen": "달걀",
     "tips": "달걀물을 얇게 나눠 부으면 속까지 익히기 쉬워요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/gyeran-mari.svg"
+    "photo": "photos/gyeran-mari-warm.webp"
   },
   {
     "id": "kr-gyeran-jjim",
@@ -468,7 +468,7 @@
     "allergen": "달걀",
     "tips": "냄비 크기에 따라 시간이 달라져요. 타지 않도록 약불을 유지하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/gyeran-jjim.svg"
+    "photo": "photos/gyeran-jjim.webp"
   },
   {
     "id": "kr-myeolchi-bokkeum",
@@ -536,7 +536,7 @@
     "allergen": "생선(멸치); 혼획된 새우·오징어 등이 섞일 수 있음",
     "tips": "멸치가 이미 짜므로 간장을 넣지 않은 기본 버전이에요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/myeolchi-bokkeum.svg"
+    "photo": "photos/myeolchi-bokkeum.webp"
   },
   {
     "id": "kr-gamja-bokkeum",
@@ -606,7 +606,7 @@
     "allergen": "기본 재료에 식약처 표시대상 알레르겐 없음; 제품 표시 확인",
     "tips": "채의 굵기를 일정하게 맞추면 골고루 익어요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/gamja-bokkeum.svg"
+    "photo": "photos/gamja-bokkeum.webp"
   },
   {
     "id": "kr-sigeumchi-namul",
@@ -669,7 +669,7 @@
     "allergen": "대두, 밀(국간장)",
     "tips": "물기를 너무 세게 짜면 질겨질 수 있어요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/sigeumchi-namul.svg"
+    "photo": "photos/sigeumchi-namul-warm.webp"
   },
   {
     "id": "kr-oi-muchim",
@@ -747,7 +747,7 @@
     "allergen": "대두, 밀(간장)",
     "tips": "시간이 지나면 물이 생기므로 먹기 직전에 무치세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/oi-muchim.svg"
+    "photo": "photos/oi-muchim-landscape.webp"
   },
   {
     "id": "kr-dubu-jorim",
@@ -827,7 +827,7 @@
     "allergen": "대두, 밀(간장)",
     "tips": "두부를 굽고 조리하면 쉽게 부서지지 않아요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/dubu-jorim.svg"
+    "photo": "photos/dubu-jorim.webp"
   },
   {
     "id": "kr-jeyuk-bokkeum",
@@ -912,7 +912,7 @@
     "allergen": "돼지고기, 대두, 밀(고추장·간장)",
     "tips": "양념이 타면 물을 1큰술씩 추가하고, 돼지고기는 중심온도 75°C에서 1분 이상 익히세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/jeyuk-bokkeum.svg"
+    "photo": "photos/jeyuk-bokkeum.webp"
   },
   {
     "id": "kr-bulgogi",
@@ -992,7 +992,7 @@
     "allergen": "소고기, 대두, 밀(간장)",
     "tips": "고기가 얇아도 겹친 부분은 덜 익을 수 있으니 잘 풀어주세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/bulgogi.svg"
+    "photo": "photos/bulgogi-landscape.webp"
   },
   {
     "id": "kr-kimchi-bokkeumbap",
@@ -1072,7 +1072,7 @@
     "allergen": "달걀, 대두, 밀(간장); 김치의 새우·생선 젓갈 확인",
     "tips": "밥은 오래 실온에 두지 말고 냉장 보관한 밥을 사용하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/kimchi-bokkeumbap.svg"
+    "photo": "photos/kimchi-bokkeumbap.webp"
   },
   {
     "id": "kr-bibimbap",
@@ -1162,7 +1162,7 @@
     "allergen": "달걀, 대두, 밀(고추장)",
     "tips": "고추장을 처음부터 모두 넣지 말고 양을 조절하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/bibimbap.svg"
+    "photo": "photos/bibimbap.webp"
   },
   {
     "id": "kr-tteokbokki",
@@ -1237,7 +1237,7 @@
     "allergen": "생선, 밀, 대두; 어묵에 달걀·새우 등이 포함될 수 있음",
     "tips": "떡 제품별 조리 시간을 확인하고 물은 농도에 맞게 조절하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/tteokbokki.svg"
+    "photo": "photos/tteokbokki.webp"
   },
   {
     "id": "kr-japchae",
@@ -1322,7 +1322,7 @@
     "allergen": "대두, 밀(간장); 당면 제품 표시 확인",
     "tips": "간장 양은 먼저 2큰술만 넣고 맛본 뒤 조절해도 좋아요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/japchae.svg"
+    "photo": "photos/japchae.webp"
   },
   {
     "id": "kr-dak-bokkeumtang",
@@ -1412,7 +1412,7 @@
     "allergen": "닭고기, 대두, 밀(고추장·간장)",
     "tips": "물은 냄비 크기에 따라 조금씩 보충하세요. 생닭을 만진 손과 조리 도구는 바로 세척하세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/dak-bokkeumtang.svg"
+    "photo": "photos/dak-bokkeumtang.webp"
   },
   {
     "id": "kr-sogogi-muguk",
@@ -1482,6 +1482,6 @@
     "allergen": "소고기, 대두, 밀(국간장)",
     "tips": "무의 단맛을 살리는 맑은 국이에요. 대파는 마지막에 넣으세요. 계량은 1큰술 15ml, 1작은술 5ml입니다. 간은 재료와 제품의 염도에 맞춰 마지막에 조절하세요.",
     "storage": "조리 후 바로 드세요. 남으면 얕은 용기에 나누어 2시간 안에 냉장하고, 1~2일 안에 충분히 재가열해 드세요.",
-    "photo": "korean/sogogi-muguk.svg"
+    "photo": "photos/sogogi-muguk-landscape.webp"
   }
 ]
