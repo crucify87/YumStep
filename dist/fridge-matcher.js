@@ -11,6 +11,6 @@ const FridgeMatcher=(()=>{
   const providedBasics=unique.filter(([key])=>hasBasics&&basics.has(key)).map(([,name])=>name);
   return {recipe,matched,missing,providedBasics,total:required.length,ratio:required.length?matched.length/required.length:0,complete:missing.length===0};
  }
- function rank(catalog,items,{basics=true,cuisine='전체',onlyReady=false,maxTime=999}={}){if(!items.length)return [];return catalog.filter(r=>(cuisine==='전체'||r.cat===cuisine)&&r.time<=maxTime).map(r=>assess(r,items,basics)).filter(r=>r.matched.length>0&&(!onlyReady||r.complete)).sort((a,b)=>Number(b.complete)-Number(a.complete)||a.missing.length-b.missing.length||b.ratio-a.ratio||b.matched.length-a.matched.length||a.recipe.time-b.recipe.time);}
+ function rank(catalog,items,{basics=true,cuisine='전체',onlyReady=false,maxTime=999}={}){if(!items.length)return [];return catalog.filter(r=>(cuisine==='전체'||r.cat===cuisine||(cuisine==='이탈리아'&&r.tags.includes('이탈리아')))&&r.time<=maxTime).map(r=>assess(r,items,basics)).filter(r=>r.matched.length>0&&(!onlyReady||r.complete)).sort((a,b)=>Number(b.complete)-Number(a.complete)||a.missing.length-b.missing.length||b.ratio-a.ratio||b.matched.length-a.matched.length||a.recipe.time-b.recipe.time);}
  return {normalize,tokens,assess,rank};
 })();

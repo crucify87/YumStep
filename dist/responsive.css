@@ -55,3 +55,5 @@ img{max-width:100%;vertical-align:middle}h1,h2,h3,p,button,a,label{overflow-wrap
 
 /* Landscape replacements fill the existing uniform frames. */
 .cover img[src*="-landscape.webp"],.hero-img img[src*="-landscape.webp"]{object-fit:cover;object-position:center}
+
+.recipe-sources{margin:16px 0;color:var(--green);font-size:13px}.recipe-sources summary{cursor:pointer}.recipe-sources p{font-size:12px}
