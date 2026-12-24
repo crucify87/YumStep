@@ -57,3 +57,35 @@ img{max-width:100%;vertical-align:middle}h1,h2,h3,p,button,a,label{overflow-wrap
 .cover img[src*="-landscape.webp"],.hero-img img[src*="-landscape.webp"]{object-fit:cover;object-position:center}
 
 .recipe-sources{margin:16px 0;color:var(--green);font-size:13px}.recipe-sources summary{cursor:pointer}.recipe-sources p{font-size:12px}
+
+/* Continuous cooking steps with a compact timer that stays independent of scrolling. */
+.cook-toolbar{position:sticky;top:calc(var(--cook-header-height,0px) + 8px);z-index:18;padding:14px 18px;margin:18px 0 24px;border:1px solid #cbded2;border-radius:16px;background:#f6fbf8f5;backdrop-filter:blur(12px)}
+.cook-toolbar .progress{margin:10px 0}
+.cook-timer-box summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:44px;font-size:.9375rem}
+.cook-timer-box summary::after{content:'⌄';color:var(--green)}
+.cook-timer-box summary strong{margin-left:auto;font-size:1.4rem;font-variant-numeric:tabular-nums;color:var(--green)}
+.cook-timer-box[open] summary{margin-bottom:12px}
+.cook .cook-timer-box .timer-controls{grid-template-columns:1fr 1fr 1fr}
+.cook .cook-timer-box .timer-controls #play{grid-column:auto;grid-row:auto}
+.cook-step{border:2px solid transparent;scroll-margin-top:220px}
+.cook-step.is-current{border-color:#72b99b}
+.cook-step h3:focus{outline:none}
+.cook-step h3:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.cook-timer-select{margin-top:18px}
+body.cooking .shell{padding-bottom:calc(120px + var(--nav-space) + var(--safe-bottom))}
+.cook>.row.cook-step-controls:last-child{position:fixed;left:260px;right:20px;bottom:calc(var(--nav-space) + var(--safe-bottom) + 10px);max-width:900px;margin:0 auto;z-index:24;flex-wrap:nowrap;box-shadow:0 4px 20px #203d3022}
+.cook-menu-toggle{display:none}
+.mobile-menu-toggle{display:none}
+@media(max-width:1099px){
+ body.bottom-menu-hidden{--nav-space:0px}
+ .mobile{transition:transform .2s ease,visibility .2s ease}
+ body.bottom-menu-hidden .mobile{transform:translateY(110%);visibility:hidden;pointer-events:none}
+ .cook>.row.cook-step-controls:last-child{left:16px;right:16px}
+ .cook-menu-toggle{display:block;flex:0 0 auto!important}
+ body.bottom-menu-hidden:not(.cooking):not(.modal-open) .mobile-menu-toggle{display:block;position:fixed;right:16px;bottom:calc(12px + var(--safe-bottom));z-index:26;box-shadow:0 3px 16px #203d3022}
+ .cook-toolbar{padding:12px 14px}
+ .cook-toolbar>.row{font-size:.875rem;flex-wrap:nowrap}
+}
+@media(max-width:399px){.cook>.row.cook-step-controls:last-child{gap:6px;padding:8px}.cook>.row.cook-step-controls:last-child button{font-size:.8125rem;padding:10px 6px}.cook .cook-timer-box .timer-controls{gap:6px}.cook .cook-timer-box .timer-controls button{font-size:.8125rem;padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){.mobile{transition:none}}
+@media print{.cook-toolbar,.cook-step-controls,.mobile-menu-toggle{display:none!important}}

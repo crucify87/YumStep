@@ -33,3 +33,48 @@
  });
  new MutationObserver(fillFrames).observe(document.getElementById('app'),{childList:true,subtree:true});fillFrames();
 })();
+// Let the content use the space occupied by the mobile navigation while reading.
+(() => {
+ const nav = document.getElementById('mobile');
+ const toggle = document.createElement('button');
+ toggle.className = 'outline mobile-menu-toggle';
+ toggle.setAttribute('aria-controls', 'mobile');
+ toggle.addEventListener('click', () => setHidden(!hidden));
+ document.body.append(toggle);
+ let hidden = false, previous = window.scrollY, direction = 0, distance = 0, frame = 0, suppressedUntil = 0;
+ function sync() {
+  document.body.classList.toggle('bottom-menu-hidden', hidden);
+  nav.setAttribute('aria-hidden', String(hidden));
+  nav.inert = hidden || document.body.classList.contains('modal-open');
+  for (const button of [toggle, document.getElementById('cook-menu-toggle')].filter(Boolean)) {
+   button.textContent = hidden ? '메뉴 보기' : '메뉴 숨기기';
+   button.setAttribute('aria-expanded', String(!hidden));
+  }
+ }
+ function setHidden(value) {
+  const next = Boolean(value) && matchMedia('(max-width:1099px)').matches;
+  if (hidden !== next) suppressedUntil = Date.now() + 240;
+  hidden = next;
+  sync();
+ }
+ function onScroll() {
+  frame = 0;
+  if (document.body.classList.contains('modal-open')) return;
+  const y = Math.max(0, window.scrollY), delta = y - previous;
+  previous = y;
+  if (Date.now() < suppressedUntil || Math.abs(delta) < 2) return;
+  const nextDirection = Math.sign(delta);
+  if (nextDirection !== direction) { direction = nextDirection; distance = 0; }
+  distance += Math.abs(delta);
+  if (direction > 0 && distance > 36 && y > 80) setHidden(true);
+  if (direction < 0 && distance > 18) setHidden(false);
+ }
+ window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(onScroll); }, {passive:true});
+ window.addEventListener('resize', () => { if (!matchMedia('(max-width:1099px)').matches) setHidden(false); }, {passive:true});
+ nav.addEventListener('focusin', () => setHidden(false));
+ window.yumstepNavigation = {
+  toggle: () => setHidden(!hidden), sync,
+  pageChanged: value => { previous=window.scrollY;direction=0;distance=0;setHidden(value==='cook'); }
+ };
+ window.yumstepNavigation.pageChanged(typeof page==='string'?page:'explore');
+})();

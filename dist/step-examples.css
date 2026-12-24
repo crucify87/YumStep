@@ -1,0 +1,7 @@
+.step-example{margin:16px 0 0;max-width:100%}
+.step-example[hidden]{display:none}
+.step-example-frame{position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:var(--example-ratio);border-radius:12px;background:#f1e5d6}
+.step-example-frame img{position:absolute;display:block;width:calc(100% * var(--example-columns));height:calc(100% * var(--example-rows));max-width:none;left:calc(-100% * var(--example-column));top:calc(-100% * var(--example-row));object-fit:fill;margin:0;padding:0}
+.step-example figcaption{font-size:.8125rem;line-height:1.6;color:#657568;margin-top:7px}
+.cook .step-example{margin-top:20px}
+@media print{.step-example{max-width:340px}.step-example-frame{break-inside:avoid}}
