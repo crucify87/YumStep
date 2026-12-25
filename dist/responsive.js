@@ -25,14 +25,6 @@
   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
  });
 })();
-// Extend each fixed photo frame with a softly blurred copy of the same image.
-(()=>{
- const fillFrames=()=>document.querySelectorAll('.cover,.hero-img').forEach(frame=>{
-  const img=frame.querySelector('img');if(!img)return;
-  const source=img.getAttribute('src');if(source)frame.style.setProperty('--food-image','url('+JSON.stringify(source)+')');
- });
- new MutationObserver(fillFrames).observe(document.getElementById('app'),{childList:true,subtree:true});fillFrames();
-})();
 // Let the content use the space occupied by the mobile navigation while reading.
 (() => {
  const nav = document.getElementById('mobile');
